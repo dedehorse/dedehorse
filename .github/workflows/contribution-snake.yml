@@ -1,0 +1,36 @@
+name: Contribution snake
+on:
+  schedule:
+    - cron: '23 16 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/contribution_snake.py
+      - .github/workflows/contribution-snake.yml
+
+permissions:
+  contents: write
+
+concurrency: profile-snake
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render public contribution levels
+        run: python3 scripts/contribution_snake.py
+      - name: Publish SVG to snake-output
+        run: |
+          git fetch --depth=1 origin refs/heads/snake-output
+          git worktree add --detach ../snake-output FETCH_HEAD
+          cp assets/contribution-snake.svg ../snake-output/assets/
+          cd ../snake-output
+          git add assets/contribution-snake.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh contribution snake"
+          git push origin HEAD:refs/heads/snake-output
