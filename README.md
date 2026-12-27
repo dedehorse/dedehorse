@@ -135,6 +135,10 @@
 
 </details>
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/dedehorse/dedehorse/snake-output/assets/contribution-snake.svg" width="100%" alt="贪吃蛇沿着 dedehorse 的贡献日历移动，每吃掉一个活跃日期就长一节" />
+</p>
+
 <details>
 <summary><b>GitHub 动态 · 公开贡献记录</b></summary>
 
